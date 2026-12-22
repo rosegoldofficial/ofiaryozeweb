@@ -1,0 +1,46 @@
+---
+import '../styles/tokens.css';
+import '../styles/komponenty.css';
+import '../styles/strona.css';
+import Naglowek from '../components/Naglowek.astro';
+import Stopka from '../components/Stopka.astro';
+import { adres } from '../adres';
+
+interface Props {
+  tytul: string;
+  opis?: string;
+  menu?: boolean;
+  stopka?: boolean;
+  /** Krótka strona wypełnia cały ekran. */
+  ekran?: boolean;
+}
+const { tytul, opis, menu, stopka = true, ekran = false } = Astro.props;
+const pelny = (sciezka: string) => new URL(sciezka, Astro.site).href;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Makieta: nie zdejmuj blokady bez decyzji właściciela. -->
+<meta name="robots" content="noindex,nofollow">
+<title>{tytul}</title>
+{opis && <Fragment>
+<meta name="description" content={opis}>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content={tytul}>
+<meta property="og:description" content={opis}>
+<meta property="og:url" content={pelny(Astro.url.pathname)}>
+<meta property="og:image" content={pelny(adres('assets/img/og.png'))}>
+</Fragment>}
+<link rel="icon" href={adres('assets/img/favicon.svg')} type="image/svg+xml">
+<link rel="apple-touch-icon" href={adres('assets/img/apple-touch-icon.png')}>
+</head>
+<body class:list={{ ekran }}>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<Naglowek menu={menu} />
+<main id="tresc"><slot /></main>
+{stopka && <Stopka />}
+</body>
+</html>

@@ -97,7 +97,7 @@
     const wyniki = Object.keys(sprawdz).map(pokaz);
     const dobrze = pokazKontakt() && wyniki.every(Boolean);
     $('blad-formularza').hidden = dobrze;
-    if (dobrze) window.location.href = 'dziekujemy.html';
+    if (dobrze) window.location.href = form.dataset.dalej;
     else form.querySelector('.zle').focus();
   });
 

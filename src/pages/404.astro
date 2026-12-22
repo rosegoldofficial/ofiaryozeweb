@@ -1,0 +1,14 @@
+---
+import Strona from '../layouts/Strona.astro';
+import { adres } from '../adres';
+---
+<Strona tytul="Nie ma takiej strony – ofiaryoze.pl" ekran stopka={false}>
+<section class="hero on-deep"><div class="wrap">
+  <div class="hero-tekst">
+    <h1 class="web-hero">Nie ma takiej strony</h1>
+    <p class="web-lead soft">Adres mógł się zmienić albo jest w nim literówka. Wszystko znajdziesz na stronie głównej.</p>
+    <a class="btn" href={adres()}>Wróć na początek</a>
+  </div>
+  <div class="pusta" aria-hidden="true"><p class="web-h3">Pusta teczka</p></div>
+</div></section>
+</Strona>

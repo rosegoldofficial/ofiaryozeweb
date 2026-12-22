@@ -1,38 +1,23 @@
-<!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Mamy Twój opis – ofiaryoze.pl</title>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/komponenty.css">
-<link rel="stylesheet" href="assets/css/strona.css">
-</head>
-<body class="ekran">
-<header class="gora"><div class="wrap">
-  <a href="index.html"><img src="assets/img/logo.svg" alt="ofiaryoze.pl, strona główna" width="223" height="43"></a>
-</div></header>
-<main id="tresc">
+---
+import Strona from '../layouts/Strona.astro';
+import { adres } from '../adres';
+---
+<Strona tytul="Mamy Twój opis – ofiaryoze.pl" ekran stopka={false}>
 <section class="hero on-deep"><div class="wrap">
   <div class="hero-tekst">
     <div class="kom"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><b>To makieta.</b> Opis nie został wysłany.</div></div>
     <h1 class="web-hero">Mamy Twój opis</h1>
     <p class="web-lead soft">Następny krok jest po naszej stronie. Teraz nie musisz nic robić.</p>
-    <a class="link" href="index.html">Wróć na początek</a>
+    <a class="link" href={adres()}>Wróć na początek</a>
   </div>
   <div class="teczka wysuwana">
     <span class="tab" aria-hidden="true">2</span>
     <h2 class="web-h3 teczka-gora">Twoja sprawa krok po kroku</h2>
     <ol class="mapa">
       <li class="d"><span class="p"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Opis</b><small>Gotowe</small></div></li>
-      <li class="n" aria-current="step"><span class="p">2</span><div><b>Analiza</b><small>Tu jesteś. Przejrzymy opis i&nbsp;dokumenty</small></div></li>
+      <li class="n" aria-current="step"><span class="p">2</span><div><b>Analiza</b><small>Tu jesteś. Przejrzymy opis i dokumenty</small></div></li>
       <li class=""><span class="p">3</span><div><b>Twoja decyzja</b><small>Powiemy, co widzimy. Ty wybierasz, co dalej</small></div></li>
     </ol>
   </div>
 </div></section>
-</main>
-</body>
-</html>
+</Strona>
