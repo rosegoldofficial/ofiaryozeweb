@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env*
+
+# Repozytorium jest publiczne: te pliki zostają lokalnie
+/docs/
+/CLAUDE.md
+/PIERWSZY-PROMPT.md

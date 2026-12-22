@@ -1,0 +1,181 @@
+/* Układ strony. Kolory, kroje i odstępy tylko z tokens.css, komponenty z komponenty.css. */
+html{-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+[hidden]{display:none!important}
+.btn,.wyb,.plus{transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.drobne{font-size:16px;line-height:1.5}
+.btn-maly{min-height:48px;padding:9px 20px}
+.ukryte{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kom{color:var(--ink)}
+
+/* nagłówek */
+.gora{background:var(--surface);padding-block:var(--space-4)}
+.gora .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.gora img{height:43px;width:auto}
+.menu{display:flex;align-items:center;gap:var(--space-5)}
+.menu .link{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+.menu .link:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+/* pierwszy ekran, także dziekujemy.html */
+.hero{padding-top:var(--space-7)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-7)}
+.hero-tekst{padding-bottom:var(--space-7)}
+.hero .web-lead{margin-block:var(--space-4) var(--space-5);max-width:520px}
+.hero-tekst .drobne{margin-top:var(--space-4);max-width:480px}
+.wysuwana{align-self:end;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding-bottom:var(--space-6)}
+.teczka-gora{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-1) var(--space-3);margin-bottom:var(--space-4)}
+
+/* znasz to: rozmowa SMS */
+.znasz{padding-top:clamp(56px,9vw,104px)}
+.znasz .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-7);align-items:center}
+.znasz .web-lead{margin-top:var(--space-4);max-width:480px}
+.znasz-tekst{padding-bottom:clamp(56px,9vw,104px)}
+.telefon{align-self:end;background:var(--deep);color:var(--on-deep);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:var(--space-4) var(--space-5) var(--space-6)}
+.telefon-gora{font:650 19px/1.35 var(--font-display);padding-bottom:var(--space-3);border-bottom:2px solid var(--on-deep-soft)}
+.sms{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-3);margin-top:var(--space-4)}
+.sms li{display:grid;justify-items:end;gap:var(--space-1);max-width:85%}
+.sms .kiedy{font-size:16px;line-height:1.4;color:var(--on-deep-soft)}
+.dymek{background:var(--mist);color:var(--ink);padding:12px 18px;border-radius:var(--radius-lg) var(--radius-lg) var(--space-1) var(--radius-lg);line-height:1.4}
+.sms .cisza{align-self:flex-start;justify-items:start}
+.cisza .dymek{background:transparent;color:var(--on-deep);border:2px dashed var(--on-deep-soft);border-radius:var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--space-1);padding:12px 32px}
+
+/* co się dzieje */
+.wybor{min-width:0}
+.wybor legend{padding:0}
+.wybor-opis{margin-block:var(--space-2) var(--space-5)}
+.wybor-lista{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wyb{line-height:1.35}
+.wyb:has(:focus-visible){outline:3px solid var(--action);outline-offset:3px}
+.wyb input:focus-visible{outline:0}
+.wyb input{appearance:none;display:grid;place-content:center;border:2px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface)}
+.wyb input[type=radio]{border-radius:50%}
+.wyb input:checked{background:var(--action)}
+.wyb input:checked::before{content:"";width:14px;height:14px;background:var(--on-deep);clip-path:polygon(14% 44%,0 58%,38% 92%,100% 22%,86% 9%,38% 64%)}
+.wyb input[type=radio]:checked::before{width:8px;height:8px;clip-path:none;border-radius:50%}
+@media (forced-colors:active){.wyb input{appearance:auto}}
+.po-wyborze{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin-top:var(--space-5)}
+
+/* cztery kroki: falująca linia z karuzel */
+.kroki-ramka{position:relative;margin-top:var(--space-6)}
+.kroki{display:grid;grid-template-columns:repeat(4,1fr)}
+.fala{position:absolute;left:28px;top:18px;width:75%;height:64px;overflow:visible;fill:none;stroke:var(--on-deep-soft);stroke-width:4}
+.kroki li{position:relative;padding-right:var(--space-5)}
+.nr{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--mist);color:var(--ink);font:700 25px/1 var(--font-display);margin-bottom:var(--space-5)}
+.kroki .twoj .nr{background:var(--sun)}
+.kroki p{margin-top:var(--space-2)}
+.po-krokach{margin-top:var(--space-6);max-width:640px}
+
+/* co wiemy */
+.wiemy{padding-block:clamp(72px,11vw,136px)}
+.arkusz{display:grid;grid-template-columns:1fr 1fr 1.15fr;margin-top:var(--space-6);border:2px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.arkusz section{padding:var(--space-6) var(--space-5)}
+.arkusz .nie{background:var(--mist)}
+.arkusz .mozesz{background:var(--sun-soft)}
+.arkusz ul{margin-top:var(--space-4);font-size:21px;line-height:1.45}
+.arkusz li{padding-block:var(--space-3);border-top:2px solid var(--line)}
+.arkusz :is(.nie,.mozesz) li{border-color:var(--ink)}
+.podpis{margin-top:var(--space-3)}
+
+/* formularz */
+.zgloszenie{display:grid;grid-template-columns:1fr 1.7fr;gap:var(--space-7);align-items:start}
+.zgloszenie>div{position:sticky;top:var(--space-5)}
+.zgloszenie .web-lead{margin-top:var(--space-3)}
+.formularz{margin-top:38px;padding:var(--space-6)}
+.formularz>.krok-nr~*{margin-top:var(--space-5)}
+.formularz fieldset{min-width:0}
+.formularz legend{padding:0}
+.krok-nr{padding-right:100px}
+.formularz textarea{min-height:168px;resize:vertical}
+.podsumowanie{background:var(--mist);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4)}
+.podsumowanie-gora{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.podsumowanie .et{margin:0}
+.podsumowanie .link{display:inline-flex;align-items:center;min-height:48px}
+.podsumowanie li{display:grid;grid-template-columns:22px 1fr;gap:var(--space-2);padding-block:var(--space-1);line-height:1.4}
+.podsumowanie li .i{margin-top:2px}
+.reklamacja{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reklamacja>:last-child{grid-column:1/-1}
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.blad{display:flex;gap:var(--space-2);margin-top:var(--space-2);color:var(--error);font-size:16px;line-height:1.45}
+.plik:focus-visible+.btn{outline:3px solid var(--action);outline-offset:3px}
+.pliki{margin-top:var(--space-3)}
+.pliki li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);border-top:2px solid var(--line)}
+.pliki span{min-width:0;overflow-wrap:anywhere}
+.usun{flex:none;min-height:48px;padding:0;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+.zgody{border-top:2px solid var(--line);padding-top:var(--space-4)}
+.wyslij .btn{width:100%}
+.wyslij .pod{margin:var(--space-3) 0 0}
+
+/* pytania */
+.pytania{max-width:860px}
+.pytania details{border-bottom:2px solid var(--line)}
+.pytania summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding-block:20px;cursor:pointer;list-style:none}
+.pytania p{padding-bottom:var(--space-4);max-width:640px}
+.pytania .web-h2{margin-bottom:var(--space-3)}
+[open] .plus{transform:rotate(45deg)}
+
+/* kim jesteśmy i stopka */
+.kim{padding-top:clamp(56px,9vw,104px)}
+.kim .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-7)}
+.kim .web-lead{margin-top:var(--space-3)}
+.dane{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--space-3) var(--space-4);align-content:start}
+.dane dd{margin:0}
+.stopka{padding-block:var(--space-7) var(--space-5)}
+.stopka .wrap{display:grid;gap:var(--space-4);border-top:2px solid var(--on-deep-soft);padding-top:var(--space-4)}
+.stopka-rzad{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3) var(--space-5)}
+.stopka img{height:39px;width:auto}
+.stopka .link{display:inline-flex;align-items:center;min-height:48px}
+
+/* podstrony */
+.ekran{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.ekran main{flex:1;display:grid}
+.ekran .hero{display:grid}
+.ekran main .link{display:inline-flex;align-items:center;min-height:48px}
+.ekran .hero .kom{max-width:520px;margin-bottom:var(--space-5)}
+.dokument{max-width:760px}
+.dokument .kom{margin-block:var(--space-5)}
+.dokument section{padding-block:var(--space-4);border-top:2px solid var(--line)}
+.dokument section p{margin-top:var(--space-2)}
+.brak{align-content:center}
+.brak .web-lead{margin-block:var(--space-3) var(--space-5)}
+/* pusta teczka z docs/wzory/html/23-Teczka.html */
+.pusta{align-self:end;position:relative;height:300px;max-width:440px;width:100%;margin-inline:auto}
+.pusta::before{content:"";position:absolute;left:0;top:0;width:40%;height:60px;background:var(--sun);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.pusta::after{content:"";position:absolute;inset:40px 0 0;background:var(--sun);border-radius:0 var(--radius-lg) 0 0}
+.pusta p{position:absolute;z-index:1;inset:104px 0 0;background:var(--mist);color:var(--ink);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:var(--space-5)}
+
+@media (max-width:900px){
+  .hero{padding-top:var(--space-6)}
+  .hero .wrap,.znasz .wrap,.zgloszenie,.kim .wrap{grid-template-columns:1fr;gap:var(--space-6)}
+  .hero-tekst,.znasz-tekst{padding-bottom:0}
+  .hero .wysuwana{margin-top:38px}
+  .zgloszenie{gap:var(--space-4)}
+  .zgloszenie>div{position:static}
+  .arkusz{grid-template-columns:1fr}
+  .arkusz section{padding:var(--space-5)}
+  .kroki{grid-template-columns:1fr}
+  .fala{display:none}
+  .kroki li{display:grid;grid-template-columns:56px 1fr;column-gap:var(--space-4);padding:0 0 var(--space-5)}
+  .kroki li:last-child{padding-bottom:0}
+  .kroki li:not(:last-child)::before{content:"";position:absolute;left:26px;top:56px;bottom:0;width:4px;background:var(--on-deep-soft)}
+  .nr{margin:0}
+  .kroki li>div{padding-top:var(--space-2)}
+  .po-krokach{margin-top:var(--space-5)}
+}
+@media (max-width:640px){
+  .gora{padding-block:var(--space-3)}
+  .gora .wrap{gap:var(--space-2)}
+  .gora img{height:26px}
+  .menu .link{display:none}
+  .menu .btn{padding:8px;font-size:16px;white-space:nowrap}
+  .wybor-lista,.kontakt{grid-template-columns:1fr}
+  .po-wyborze .btn,.hero-tekst>.btn{width:100%}
+  .teczka{padding:var(--space-4) 20px}
+  .formularz{padding-block:var(--space-5)}
+  .wysuwana{padding-bottom:var(--space-6)}
+  .telefon{padding-inline:20px}
+  .arkusz section{padding:var(--space-5) 20px}
+  .podsumowanie{padding-inline:var(--space-3)}
+}
