@@ -1,6 +1,11 @@
 ---
 import Strona from '../layouts/Strona.astro';
+import Ikona from '../components/Ikona.astro';
+import Polaroid from '../components/Polaroid.astro';
+import Falownik from '../components/Falownik.astro';
+import Koperta from '../components/Koperta.astro';
 import { adres } from '../adres';
+import { problemy, kroki, pytania } from '../tresci/strona';
 ---
 <Strona tytul="ofiaryoze.pl – ustalmy, na czym stoisz" opis="Instalacja OZE nie działa tak, jak miała? Opisz sprawę i dodaj dokumenty. Pierwsza analiza jest bezpłatna." menu>
 <section class="hero on-deep"><div class="wrap">
@@ -10,15 +15,18 @@ import { adres } from '../adres';
     <a class="btn" href="#formularz">Opisz swoją sprawę</a>
     <p class="drobne soft">Wysłanie opisu nie rozpoczyna postępowania i nie jest umową. Nie gwarantujemy wyniku sprawy.</p>
   </div>
+  <div class="hero-obraz">
+  <Falownik />
   <div class="teczka wysuwana">
     <span class="tab" aria-hidden="true">2</span>
     <div class="teczka-gora"><h2 class="web-h3">Twoja sprawa krok po kroku</h2><p class="drobne">Przykład</p></div>
     <ol class="mapa">
-      <li class="d"><span class="p"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Opis sytuacji</b><small>Gotowe</small></div></li>
-      <li class="n" aria-current="step"><span class="p">2</span><div><b>Dokumenty</b><small>Tu jesteś: dodane 2 z 3</small></div></li>
+      <li class="d"><span class="p"><Ikona nazwa="ptaszek" rozmiar={20} /></span><div><b>Opis sytuacji</b><small>Gotowe</small></div></li>
+      <li class="n" aria-current="step"><span class="p">2</span><div><b>Dokumenty</b><small>Tu jesteś: dodajesz to, co masz</small></div></li>
       <li class=""><span class="p">3</span><div><b>Analiza</b><small>Przejrzymy opis i dokumenty</small></div></li>
       <li class=""><span class="p">4</span><div><b>Twoja decyzja</b><small>Powiemy, co widzimy. Ty wybierasz, co dalej</small></div></li>
     </ol>
+  </div>
   </div>
 </div></section>
 
@@ -38,20 +46,21 @@ import { adres } from '../adres';
   </figure>
 </div></section>
 
-<section class="sekcja" id="co-sie-dzieje"><div class="wrap">
+<section class="sekcja" id="co-sie-dzieje"><div class="wrap wybor-uklad">
   <fieldset class="wybor" aria-describedby="wybor-opis">
     <legend><h2 class="web-h2">Co się dzieje?</h2></legend>
     <p class="wybor-opis" id="wybor-opis">Zaznacz wszystko, co pasuje. Nie musisz oceniać, kto ma rację.</p>
     <div class="wybor-lista">
-      <label class="wyb"><input type="checkbox"><span>Instalacja nie działa albo działa słabo</span></label>
-      <label class="wyb"><input type="checkbox"><span>Firma nie odpowiada</span></label>
-      <label class="wyb"><input type="checkbox"><span>Reklamacja została odrzucona</span></label>
-      <label class="wyb"><input type="checkbox"><span>Usterka nadal nienaprawiona</span></label>
-      <label class="wyb"><input type="checkbox"><span>Problem z umową lub kosztami</span></label>
-      <label class="wyb"><input type="checkbox"><span>Pieniądze wpłacone, a montażu nie ma</span></label>
-      <label class="wyb"><input type="checkbox"><span>Coś innego</span></label>
+      {problemy.map((p) => <label class="wyb"><input type="checkbox"><span>{p}</span></label>)}
     </div>
   </fieldset>
+  <!-- Powtarza zaznaczone odpowiedzi, dlatego czytniki ekranu go pomijają. -->
+  <div class="paragon" aria-hidden="true">
+    <p class="paragon-gora">Podsumowanie</p>
+    <p class="paragon-pusty">Zaznacz, co pasuje</p>
+    <ul hidden></ul>
+    <p class="ustal"><span>Do ustalenia</span><span>co dalej</span></p>
+  </div>
   <div class="po-wyborze"><a class="btn" href="#formularz">Opisz swoją sprawę</a><p class="drobne" id="ile-wybranych" role="status"></p></div>
 </div></section>
 
@@ -60,10 +69,7 @@ import { adres } from '../adres';
   <div class="kroki-ramka">
   <svg class="fala" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 6C22 6 28 34 50 34S78 6 100 6s28 28 50 28S178 6 200 6s28 28 50 28S278 6 300 6"/></svg>
   <ol class="kroki">
-    <li><span class="nr" aria-hidden="true">1</span><div><h3 class="web-h3">Opisujesz sytuację.</h3><p class="soft">Własnymi słowami, bez paragrafów.</p></div></li>
-    <li><span class="nr" aria-hidden="true">2</span><div><h3 class="web-h3">Dodajesz dokumenty.</h3><p class="soft">Umowa, faktura, reklamacja, zdjęcia. Tylko to, co masz.</p></div></li>
-    <li><span class="nr" aria-hidden="true">3</span><div><h3 class="web-h3">Czytamy i sprawdzamy.</h3><p class="soft">Szukamy tego, co wynika z dokumentów.</p></div></li>
-    <li class="twoj"><span class="nr" aria-hidden="true">4</span><div><h3 class="web-h3">Twoja decyzja.</h3><p class="soft">Mówimy, co widzimy. Ty wybierasz, co dalej.</p></div></li>
+    {kroki.map((k, i) => <li class:list={{ twoj: i === kroki.length - 1 }}><span class="nr" aria-hidden="true">{i + 1}</span><div><h3 class="web-h3">{k.tytul}</h3><p class="soft">{k.opis}</p></div></li>)}
   </ol></div>
   <p class="po-krokach">Jeśli zdecydujemy się działać razem, przejmujemy większość pism i kontaktu z firmą.</p>
 </div></section>
@@ -71,22 +77,37 @@ import { adres } from '../adres';
 <section class="wiemy"><div class="wrap">
   <h2 class="web-h2">Co wiemy, czego nie wiemy, co możesz zrobić</h2>
   <div class="arkusz">
-    <section><h3 class="web-h3">Co wiemy</h3><ul><li>Umowa z marca obejmuje montaż i uruchomienie.</li><li>Pompa stoi od listopada.</li></ul></section>
+    <section class="wiemy-to"><h3 class="web-h3">Co wiemy</h3><ul><li>Umowa z marca obejmuje montaż i uruchomienie.</li><li>Pompa stoi od listopada.</li></ul></section>
     <section class="nie"><h3 class="web-h3">Czego nie wiemy</h3><ul><li>Czy firma dostała pisemną reklamację.</li><li>Co jest w protokole odbioru.</li></ul></section>
     <section class="mozesz"><h3 class="web-h3">Co możesz zrobić</h3><ul><li>Dosłać protokół.</li><li>Wysłać reklamację na piśmie.</li><li>Poczekać i wrócić do sprawy później.</li></ul></section>
   </div>
   <p class="drobne podpis">Przykład treści, nie prawdziwa sprawa.</p>
 </div></section>
 
+<section class="sekcja on-deep zapowiedz"><div class="wrap">
+  <div>
+    <h2 class="web-h2">Jeszcze nie&nbsp;teraz? Też dobrze.</h2>
+    <p class="web-lead soft">Zrób trzy zdjęcia, napisz do firmy i zapisuj, co odpowiada. Przyda się, cokolwiek postanowisz.</p>
+    <a class="btn btn-2" href={adres('co-teraz/')}>Zobacz, co możesz zrobić</a>
+  </div>
+  <div class="wachlarz"><Polaroid rysunek="instalacja" /><Polaroid rysunek="ekran" /><Polaroid rysunek="tabliczka" /></div>
+</div></section>
+
 <section class="sekcja mgla" id="formularz"><div class="wrap zgloszenie">
   <div>
     <h2 class="web-h2">Opisz swoją sprawę</h2>
     <p class="web-lead">Wyślij to, co masz. Resztę można uzupełnić później.</p>
+    <dl class="kto-czyta">
+      <dt>Kto to przeczyta</dt><dd>[imię, nazwisko, funkcja]</dd>
+      <dt>Kiedy odpowiemy</dt><dd>[czas odpowiedzi]</dd>
+      <dt>Ile to kosztuje</dt><dd>Pierwsza analiza jest bezpłatna.</dd>
+    </dl>
   </div>
   <!-- method="dialog" poza oknem dialogowym nic nie robi, więc bez JS też nic nie wychodzi. -->
   <form class="teczka formularz" id="zgloszenie" method="dialog" novalidate data-dalej={adres('dziekujemy/')}>
     <span class="tab" aria-hidden="true">1</span>
-    <p class="krok-nr"><b>Tu jesteś: krok 1 z 4</b></p>
+    <noscript><div class="kom"><Ikona nazwa="info" /><div><b>Formularz wymaga JavaScriptu.</b> To makieta, nic nie zostanie wysłane.</div></div></noscript>
+    <p class="krok-nr"><b>Tu jesteś: opis i dokumenty</b></p>
     <div class="podsumowanie">
       <div class="podsumowanie-gora"><h3 class="et">Co się dzieje?</h3><a class="link" href="#co-sie-dzieje" aria-label="Zmień odpowiedzi na pytanie: Co się dzieje?">Zmień</a></div>
       <p class="drobne" id="nic-wybrane">Nic nie jest zaznaczone. Możesz to pominąć.</p>
@@ -96,7 +117,7 @@ import { adres } from '../adres';
       <label class="et" for="opis">Co się stało?</label>
       <p class="pod" id="opis-pod">Kilka zdań wystarczy. Pisz tak, jak mówisz.</p>
       <textarea class="pole" id="opis" rows="5" required aria-describedby="opis-pod opis-blad"></textarea>
-      <p class="blad" id="opis-blad" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <p class="blad" id="opis-blad" hidden><Ikona nazwa="blad" rozmiar={22} /><span></span></p>
     </div>
     <fieldset>
       <legend class="et">Czy była już reklamacja? (nieobowiązkowe)</legend>
@@ -105,42 +126,39 @@ import { adres } from '../adres';
     <div>
       <label class="et" for="osoba">Imię i nazwisko</label>
       <input class="pole" id="osoba" autocomplete="name" required aria-describedby="osoba-blad">
-      <p class="blad" id="osoba-blad" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <p class="blad" id="osoba-blad" hidden><Ikona nazwa="blad" rozmiar={22} /><span></span></p>
     </div>
     <div role="group" aria-labelledby="kontakt-pod">
       <p class="pod" id="kontakt-pod">Wystarczy telefon albo e-mail.</p>
       <div class="kontakt">
-        <div><label class="et" for="telefon">Telefon</label><input class="pole" id="telefon" type="tel" autocomplete="tel" aria-describedby="telefon-blad kontakt-blad"><p class="blad" id="telefon-blad" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p></div>
-        <div><label class="et" for="email">E-mail</label><input class="pole" id="email" type="email" autocomplete="email" aria-describedby="email-blad kontakt-blad"><p class="blad" id="email-blad" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p></div>
+        <div><label class="et" for="telefon">Telefon</label><input class="pole" id="telefon" type="tel" autocomplete="tel" aria-describedby="telefon-blad kontakt-blad"><p class="blad" id="telefon-blad" hidden><Ikona nazwa="blad" rozmiar={22} /><span></span></p></div>
+        <div><label class="et" for="email">E-mail</label><input class="pole" id="email" type="email" autocomplete="email" aria-describedby="email-blad kontakt-blad"><p class="blad" id="email-blad" hidden><Ikona nazwa="blad" rozmiar={22} /><span></span></p></div>
       </div>
-      <p class="blad" id="kontakt-blad" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <p class="blad" id="kontakt-blad" hidden><Ikona nazwa="blad" rozmiar={22} /><span></span></p>
     </div>
     <div>
       <p class="et" id="pliki-et">Dokumenty (nieobowiązkowe)</p>
-      <p class="pod" id="pliki-pod">Umowa, faktura, protokół, zdjęcia. Można je też dosłać później.</p>
-      <input class="ukryte plik" id="pliki" type="file" multiple aria-describedby="pliki-pod"><label class="btn btn-2 btn-maly" for="pliki"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Dodaj dokumenty</label>
+      <p class="pod" id="pliki-pod">Umowa, faktura, protokół, zdjęcia. Można je też dosłać później. <a class="link" href={adres('co-teraz/#zdjecia')} target="_blank">Co się przyda (nowa karta)</a></p>
+      <input class="ukryte plik" id="pliki" type="file" multiple aria-describedby="pliki-pod"><label class="btn btn-2 btn-maly" for="pliki"><Ikona nazwa="plik" rozmiar={22} />Dodaj dokumenty</label>
       <ul class="pliki" id="lista-plikow" aria-labelledby="pliki-et" hidden></ul>
+      <p class="drobne" id="stan-plikow" role="status"></p>
     </div>
     <div class="zgody"><p class="et">Zgody</p><p>[treść od prawnika]</p></div>
     <div class="wyslij">
       <button class="btn">Wyślij do analizy</button>
       <p class="pod">Wysłanie nie rozpoczyna postępowania i nie jest umową.</p>
     </div>
-    <div role="alert"><div class="kom e" id="blad-formularza" hidden><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div><b>Opis nie został wysłany</b><br>Popraw pola, pod którymi jest wskazówka. Twój tekst został w formularzu.</div></div></div>
+    <div role="alert"><div class="kom e" id="blad-formularza" hidden><Ikona nazwa="blad" rozmiar={24} /><div><b>Opis nie został wysłany</b><br>Popraw pola, pod którymi jest wskazówka. Twój tekst został w formularzu.</div></div></div>
   </form>
-  <template id="ikona-ptaszek"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></template>
+  <template id="ikona-ptaszek"><Ikona nazwa="ptaszek" rozmiar={22} /></template>
 </div></section>
 
-<section class="sekcja" id="pytania"><div class="wrap"><div class="pytania">
+<section class="sekcja" id="pytania"><div class="wrap pytania-uklad"><div class="pytania">
   <h2 class="web-h2">Zanim wyślesz opis</h2>
-  <details open><summary class="web-h3"><span>Czy analiza coś kosztuje?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Nie. Pierwsza analiza jest bezpłatna. Jeśli dalsze kroki miałyby kosztować, powiemy o tym, zanim cokolwiek się zacznie. [potwierdzić]</p></details>
-  <details><summary class="web-h3"><span>Czy mam szanse?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>To zależy od dokumentów. Po ich przejrzeniu powiemy, co widzimy, także wtedy, gdy nie widzimy podstaw.</p></details>
-  <details><summary class="web-h3"><span>Czy obiecujecie odzyskanie pieniędzy?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Nie. Najpierw sprawdzamy dokumenty, potem mówimy, jakie widzimy możliwości.</p></details>
-  <details><summary class="web-h3"><span>Czy muszę mieć wszystkie dokumenty?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Nie. Wyślij to, co masz. Resztę można uzupełnić później.</p></details>
-  <details><summary class="web-h3"><span>Czy pisma będą po mojej stronie?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Nie, jeśli zdecydujemy się działać razem. Wtedy większość formalności jest po naszej stronie. [potwierdzić]</p></details>
-  <details><summary class="web-h3"><span>Kiedy dostanę odpowiedź?</span><svg class="i plus" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>[czas odpowiedzi potwierdzony przez zespół]</p></details>
-</div></div></section>
+  {pytania.map((p, i) => <details open={i === 0}><summary class="web-h3"><span>{p.pytanie}</span><Ikona nazwa="plus" rozmiar={26} class="plus" /></summary><p>{p.odpowiedz}</p></details>)}
+</div><Koperta /></div></section>
 
+<svg class="wzgorze" viewBox="0 0 1440 140" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="r-sun" cx="1180" cy="92" r="62" /><path class="r-nieb" d="M0 100C260 150 520 130 760 90S1120 40 1440 96V141H0Z" /></svg>
 <section class="kim on-deep"><div class="wrap">
   <div>
     <h2 class="web-h2">Powiemy też, jeśli nie widzimy podstaw.</h2>

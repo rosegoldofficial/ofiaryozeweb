@@ -1,0 +1,28 @@
+---
+// Zdjęcia z docs/wzory: 26-Trzy-zdjecia.
+interface Props { rysunek: 'instalacja' | 'ekran' | 'tabliczka' }
+const { rysunek } = Astro.props;
+---
+<div class="polaroid" aria-hidden="true">
+  <svg viewBox="0 0 346 270">
+    {rysunek === 'instalacja' && <Fragment>
+      <circle class="r-sun" cx="286" cy="58" r="30" />
+      <path class="r-biel" d="M0 216 92 74H300L346 146V270H0Z" />
+      <path class="r-nieb" d="M92 74H300L262 206H22Z" />
+      <path class="r-linia-j" d="M69 118H288M46 162H275M161 74 102 206M231 74 182 206" stroke-width="5" />
+    </Fragment>}
+    {rysunek === 'ekran' && <Fragment>
+      <rect class="r-biel" x="88" y="24" width="170" height="200" rx="18" />
+      <rect class="r-nieb" x="112" y="60" width="122" height="78" rx="10" />
+      <path class="r-linia-j" d="M128 86h54M128 110h84" stroke-width="9" />
+      <circle class="r-jasny" cx="150" cy="178" r="10" /><circle class="r-jasny" cx="196" cy="178" r="10" />
+      <path class="r-linia-n" d="M136 224v46M173 224v46M210 224v46" stroke-width="10" />
+    </Fragment>}
+    {rysunek === 'tabliczka' && <Fragment>
+      <rect class="r-biel r-linia-n r-pelny" x="36" y="50" width="274" height="170" rx="14" stroke-width="6" />
+      <path class="r-linia-j" d="M62 92h120M62 124h180M62 156h90" stroke-width="13" />
+      <rect class="r-nieb" x="56" y="176" width="150" height="26" rx="6" />
+      <path class="r-linia-n" d="M232 160v38M244 160v38M258 160v38M268 160v38M282 160v38" stroke-width="6" />
+    </Fragment>}
+  </svg>
+</div>

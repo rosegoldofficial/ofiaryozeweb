@@ -1,0 +1,89 @@
+---
+import Strona from '../layouts/Strona.astro';
+import Polaroid from '../components/Polaroid.astro';
+import Ikona from '../components/Ikona.astro';
+import { adres } from '../adres';
+import { zdjecia, papiery, wiadomosc, kontakty } from '../tresci/co-teraz';
+
+const kawalki = (akapit: string) => akapit.split(/(\{[^}]+\})/).filter(Boolean);
+const doSkopiowania = [`Temat: ${wiadomosc.temat}`, ...wiadomosc.tresc].join('\n\n').replace(/\{([^}]+)\}/g, '______ ($1)');
+---
+<Strona tytul="Co możesz zrobić już teraz – ofiaryoze.pl" opis="Trzy zdjęcia, jedna wiadomość do firmy i prosty zapis kontaktów. Przyda się, cokolwiek postanowisz." menu>
+<section class="wstep on-deep"><div class="wrap">
+  <h1 class="web-hero">Co możesz zrobić już teraz</h1>
+  <p class="web-lead soft">Trzy proste rzeczy. Nie musisz robić wszystkich ani w tej kolejności.</p>
+  <ul class="skroty"><li><a class="link" href="#zdjecia">Trzy zdjęcia</a></li><li><a class="link" href="#wiadomosc">Wiadomość do firmy</a></li><li><a class="link" href="#kontakty">Zapis kontaktów</a></li></ul>
+</div></section>
+
+<section class="sekcja mgla" id="zdjecia"><div class="wrap">
+  <h2 class="web-h2">Zrób trzy zdjęcia</h2>
+  <p class="web-lead">Wystarczy telefon. Rób je z bezpiecznego miejsca, nie wchodź na dach i niczego nie odkręcaj.</p>
+  <ul class="zdjecia">
+    {zdjecia.map((z) => <li><Polaroid rysunek={z.rysunek} /><h3 class="web-h3">{z.tytul}</h3><p>{z.opis}</p></li>)}
+  </ul>
+  <p>Do każdego dopisz datę i godzinę.</p>
+</div></section>
+
+<section class="papiery"><div class="wrap">
+  <div>
+    <h2 class="web-h2">Papiery do jednej teczki</h2>
+    <p class="web-lead">Czegoś brakuje? Zapisz, czego. To też jest informacja.</p>
+  </div>
+  <div class="teczka-duza">
+    <ul>{papiery.map((p) => <li>{p}</li>)}</ul>
+    <p class="web-h3">Moja instalacja</p>
+  </div>
+</div></section>
+
+<section class="sekcja on-deep" id="wiadomosc"><div class="wrap wiadomosc-uklad">
+  <div>
+    <h2 class="web-h2">Skopiuj i wyślij do firmy</h2>
+    <p class="web-lead soft">Telefon łatwo przeoczyć. Wiadomość zostaje. Uzupełnij puste miejsca i wyślij ją mailem.</p>
+    <ul class="wskazowki">
+      <li>Datę wybierasz Ty. Dodaj zdjęcia albo usuń zdanie o załączniku.</li>
+      <li>Zachowaj kopię tego, co wysyłasz.</li>
+      <li>Ważne pismo na papierze wyślij tak, żeby mieć dowód nadania.</li>
+      <li>To zwykła prośba o serwis. Jeśli chcesz złożyć reklamację, najpierw możesz pokazać nam dokumenty.</li>
+    </ul>
+    <p class="drobne soft">Treść wzoru: [do potwierdzenia przez prawnika]</p>
+  </div>
+  <div>
+    <div class="list">
+      <p class="list-temat"><b>Temat: {wiadomosc.temat}</b></p>
+      {wiadomosc.tresc.map((a) => <p>{kawalki(a).map((k) => k.startsWith('{') ? <span class="luka">{k.slice(1, -1)}</span> : k)}</p>)}
+    </div>
+    <div class="kopiuj"><button class="btn btn-2" type="button" id="kopiuj" data-tekst={doSkopiowania}>Skopiuj wiadomość</button><p role="status" id="kopiuj-stan"></p></div>
+  </div>
+</div></section>
+
+<section class="sekcja" id="kontakty"><div class="wrap">
+  <h2 class="web-h2">Zapisuj każdy kontakt</h2>
+  <p class="web-lead">Data, godzina i jedno zdanie wystarczą. Może być zeszyt albo notatka w telefonie.</p>
+  <table class="zeszyt">
+    <thead><tr><th scope="col">Kiedy</th><th scope="col">Jak</th><th scope="col">Co z tego wyszło</th></tr></thead>
+    <tbody>{kontakty.map((k) => <tr><td>{k.kiedy}</td><td>{k.jak}</td><td><b>{k.wynik}</b></td></tr>)}</tbody>
+  </table>
+  <p class="drobne podpis">Przykład wpisów, nie prawdziwa sprawa.</p>
+  <ul class="wskazowki dwie">
+    <li>Nie kasuj wiadomości ani automatycznych odpowiedzi. Pokazują, kiedy prosisz o pomoc.</li>
+    <li>Firma podaje nowy termin? Zapisz go.</li>
+    <li>Obiecuje coś przez telefon? Poproś, żeby potwierdziła to mailem.</li>
+  </ul>
+  <button class="btn btn-2" type="button" id="drukuj">Wydrukuj pustą tabelę</button>
+</div></section>
+
+<section class="sekcja mgla"><div class="wrap koniec">
+  <h2 class="web-h2">Masz już coś z tej listy?</h2>
+  <p class="web-lead">Tyle na początek wystarczy. Resztę można dosłać później.</p>
+  <a class="btn" href={adres('#formularz')}>Opisz swoją sprawę</a>
+  <p class="drobne">Nie gwarantujemy wyniku sprawy.</p>
+</div></section>
+
+<div class="wydruk" aria-hidden="true">
+  <p class="web-h2">Kontakty z firmą</p>
+  <p>Numer umowy: ______________________</p>
+  <table><thead><tr><th>Data i godzina</th><th>Jak</th><th>Co z tego wyszło</th></tr></thead><tbody>{Array.from({ length: 16 }, () => <tr><td></td><td></td><td></td></tr>)}</tbody></table>
+  <p>ofiaryoze.pl</p>
+</div>
+</Strona>
+<script>import '../skrypty/co-teraz.js';</script>

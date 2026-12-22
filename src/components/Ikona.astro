@@ -1,0 +1,13 @@
+---
+// Ikony Lucide.
+const rysunki = {
+  ptaszek: '<path d="M20 6 9 17l-5-5"/>',
+  blad: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  plik: '<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+};
+interface Props { nazwa: keyof typeof rysunki; rozmiar?: number; class?: string }
+const { nazwa, rozmiar = 24, class: klasa } = Astro.props;
+---
+<svg class:list={['i', klasa]} width={rozmiar} height={rozmiar} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={rysunki[nazwa]} />

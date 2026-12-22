@@ -4,5 +4,5 @@ const { menu = false } = Astro.props;
 ---
 <header class="gora"><div class="wrap">
   <a href={adres()}><img src={adres('assets/img/logo.svg')} alt="ofiaryoze.pl, strona główna" width="223" height="43"></a>
-  {menu && <nav class="menu" aria-label="Główne"><a class="link" href="#jak-to-dziala">Jak to działa</a><a class="link" href="#pytania">Pytania</a><a class="btn btn-2 btn-maly" href="#formularz">Opisz swoją sprawę</a></nav>}
+  {menu && <nav class="menu" aria-label="Główne"><a class="link" href={adres('#jak-to-dziala')}>Jak to działa</a><a class="link" href={adres('co-teraz/')}>Co możesz zrobić</a><a class="link" href={adres('#pytania')}>Pytania</a><a class="btn btn-2 btn-maly" href={adres('#formularz')}>Opisz swoją sprawę</a></nav>}
 </div></header>
